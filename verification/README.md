@@ -67,4 +67,5 @@ the actual real arithmetic, casts and quantifier order.
 These checks use the same Lean kernel and reuse built third-party libraries.
 They establish the formal result for the recorded sources. Matching the
 mathematical intent also requires reading the [specification](../Hartarsky/Spec.lean)
-and its [alternative](../Hartarsky/Semantics.lean) [characterizations](../Hartarsky/Clocks.lean).
+along with the [bit-flip](../Hartarsky/Semantics.lean) and
+[activation-time](../Hartarsky/Clocks.lean) characterizations.

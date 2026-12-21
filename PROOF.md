@@ -18,7 +18,7 @@ flipping one coordinate gives a bijection onto the $d$ neighbours of a vertex.
 For an initial set $A$, the update is
 
 $$
-A_0=A,\qquad A_{t+1}=A_t\cup\{x:|N(x)\cap A_t|\ge r\}.
+A_0=A,\qquad A_{t+1}=A_t\cup\lbrace x : |N(x)\cap A_t|\ge r\rbrace.
 $$
 
 A set percolates if some round is full. Its completion time is the least
@@ -35,7 +35,7 @@ There are two additional ways to check the model.
   selects precisely $M_r(d)$.
 * [Clocks](Hartarsky/Clocks.lean) assigns each vertex a time, with time
   zero marking seeds. At a positive time $t$, at least $r$ neighbours must have
-  smaller times. If $t>1$, fewer than $r$ may have time at most $t-2$.
+  smaller times. If $t\gt 1$, fewer than $r$ may have time at most $t-2$.
   `ActivationTimes.realize` reconstructs the synchronous process.
   `ActivationTimes.unique_maximum` proves equality of the two maxima.
 
@@ -51,7 +51,7 @@ the first active round of $x$. A stationary round would remain stationary.
 Choose one newly active vertex $v_i$ in every round $1\le i\le T$.
 
 For each $x$ there are at most $r-1$ neighbours $y$ with $t(y)+2\le t(x)$.
-For $t(x)<2$ there are none. Otherwise $r$ such neighbours would activate
+For $t(x)\lt 2$ there are none. Otherwise $r$ such neighbours would activate
 $x$ one round too soon. Count the $dT$ pairs consisting of a representative
 and one of its neighbours.
 
@@ -75,7 +75,7 @@ two at index gap two. See Definition 1 and Remark 2 on p. 3.
 
 ### Encode groups of four input bits
 
-Start with $m\ge7$ raw coordinates. Choose the least $h$ with $m<2^h$.
+Start with $m\ge7$ raw coordinates. Choose the least $h$ with $m\lt 2^h$.
 Use distinct nonempty subsets of $h$ check positions as column labels.
 [Build the table](Hartarsky/BasisLabels.lean) by starting with singletons
 and prepending a smallest unused nonempty set. Any new set splits into
@@ -100,7 +100,7 @@ symbols whose pivot patterns each have at least three ones.
 It traverses a lower-dimensional list inside each of sixteen rows. Internal
 joins alternate the two designated symbols of the preceding digit.
 The outer boundaries use zero. A transition changes one digit, possibly
-all four of its bits. At a change of digit $i>0$ the preceding digit has
+all four of its bits. At a change of digit $i\gt 0$ the preceding digit has
 at least three pivot ones, with every earlier digit zero.
 
 [Storage](Hartarsky/Storage.lean) copies the *entire* reserved patch of the
@@ -150,8 +150,8 @@ needed in place of the logarithmic-loss estimate in Proposition 4.
 [SlowProcess](Hartarsky/SlowProcess.lean) replaces the endpoint arrangement
 of Lemmas 10–11 on pp. 5–9. For even $n$ translate the snake so its last
 point is zero. Add a flag pair, three helper pairs and a three-bit prefix.
-Pair the $n$ data coordinates too. This gives a [cube of dimension
-$n+11$](Hartarsky/SlowGraph.lean). Write $y_i$ for the translated path
+Pair the $n$ data coordinates too. The [cube isomorphism](Hartarsky/SlowGraph.lean)
+gives dimension $n+11$. Write $y_i$ for the translated path
 tail with just the first flag bit set in the added coordinates.
 
 | Prefix | Initially active tails |

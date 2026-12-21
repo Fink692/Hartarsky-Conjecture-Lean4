@@ -15,15 +15,15 @@ This repository gives a Lean 4 proof of
 from Ivailo Hartarsky’s 2018 paper. For every fixed integer $r \ge 3$,
 
 $$
-M_r(d) = \Theta_r\!\left(\frac{2^d}{d}\right).
+M_r(d) = \Theta_r\left(\frac{2^d}{d}\right).
 $$
 
 More explicitly, for all $d \ge r+46$ the proof establishes
 
 $$
-\frac{1}{2^{r+38}}\,\frac{2^d}{d}
-\;\le\; M_r(d) \;\le\;
-(2r+1)\,\frac{2^d}{d}.
+\frac{1}{2^{r+38}}\cdot\frac{2^d}{d}
+\le M_r(d) \le
+(2r+1)\cdot\frac{2^d}{d}.
 $$
 
 Both parities of $d$ are covered, including the threshold $r=3$. The constants
