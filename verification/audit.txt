@@ -1,0 +1,281 @@
+Hartarsky.conjecture14 : ∀ (r : ℕ),
+  3 ≤ r →
+    ∃ c C,
+      0 < c ∧
+        0 < C ∧
+          ∃ d₀,
+            1 ≤ d₀ ∧ ∀ (d : ℕ), d₀ ≤ d → c * (2 ^ d / ↑d) ≤ ↑(Hartarsky.M r d) ∧ ↑(Hartarsky.M r d) ≤ C * (2 ^ d / ↑d)
+theorem Hartarsky.conjecture14 : ∀ (r : ℕ),
+  3 ≤ r →
+    ∃ c C,
+      0 < c ∧
+        0 < C ∧
+          ∃ d₀,
+            1 ≤ d₀ ∧
+              ∀ (d : ℕ), d₀ ≤ d → c * (2 ^ d / ↑d) ≤ ↑(Hartarsky.M r d) ∧ ↑(Hartarsky.M r d) ≤ C * (2 ^ d / ↑d) :=
+fun r hr =>
+  Exists.intro (1 / 2 ^ (r + 38))
+    (Exists.intro (2 * ↑r + 1)
+      ⟨div_pos
+          (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+            (Eq.refl (Nat.ble 1 1)))
+          (pow_pos
+            (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+              (Eq.refl (Nat.ble 1 2)))
+            (r + 38)),
+        ⟨add_pos
+            (mul_pos
+              (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+                (Eq.refl (Nat.ble 1 2)))
+              (Nat.cast_pos.mpr
+                (lt_of_lt_of_le
+                  (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 3))
+                    (Eq.refl (Nat.ble 1 3)))
+                  hr)))
+            (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+              (Eq.refl (Nat.ble 1 1))),
+          Exists.intro (r + 46)
+            ⟨Decidable.byContradiction fun a => Hartarsky.conjecture14._proof_1 r hr a, fun d hd =>
+              let_fun hd' :=
+                Nat.cast_pos.mpr (Decidable.byContradiction fun a => Hartarsky.conjecture14._proof_2 r hr d hd a);
+              let_fun hk :=
+                pow_pos
+                  (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+                    (Eq.refl (Nat.ble 1 2)))
+                  (r + 38);
+              ⟨Eq.mpr
+                  (id (congrArg (fun _a => _a ≤ ↑(Hartarsky.M r d)) (div_mul_eq_mul_div 1 (2 ^ (r + 38)) (2 ^ d / ↑d))))
+                  (Eq.mpr (id (congrArg (fun _a => _a / 2 ^ (r + 38) ≤ ↑(Hartarsky.M r d)) (one_mul (2 ^ d / ↑d))))
+                    (Eq.mpr (id (congrArg (fun _a => _a) (propext (div_le_iff₀ hk))))
+                      (Eq.mpr (id (congrArg (fun _a => _a) (propext (div_le_iff₀ hd'))))
+                        (Eq.mpr
+                          (id (congrArg (fun _a => 2 ^ d ≤ _a) (mul_assoc (↑(Hartarsky.M r d)) (2 ^ (r + 38)) ↑d)))
+                          (Eq.mpr
+                            (id (congrArg (fun _a => 2 ^ d ≤ _a) (mul_comm (↑(Hartarsky.M r d)) (2 ^ (r + 38) * ↑d))))
+                            (cast
+                              (Eq.symm
+                                (Eq.trans
+                                  (congr (congrArg LE.le (_proof_5✝ 2 d))
+                                    (Eq.trans
+                                      (congrArg (fun x => x * ↑(Hartarsky.M r d))
+                                        (Eq.trans (congrArg (fun x => x * ↑d) (_proof_5✝ 2 (r + 38)))
+                                          (_proof_1✝ (2 ^ (r + 38)) d)))
+                                      (_proof_1✝ (2 ^ (r + 38) * d) (Hartarsky.M r d))))
+                                  _proof_4✝))
+                              (Hartarsky.lower r d hr hd))))))),
+                Eq.mpr
+                  (id (congrArg (fun _a => ↑(Hartarsky.M r d) ≤ _a) (Eq.symm (mul_div_assoc (2 * ↑r + 1) (2 ^ d) ↑d))))
+                  (Eq.mpr (id (congrArg (fun _a => _a) (propext (le_div_iff₀ hd'))))
+                    (Eq.mpr (id (congrArg (fun _a => _a ≤ (2 * ↑r + 1) * 2 ^ d) (mul_comm ↑(Hartarsky.M r d) ↑d)))
+                      (cast
+                        (Eq.symm
+                          (Eq.trans
+                            (congrArg (fun x => ↑d * ↑(Hartarsky.M r d) ≤ (↑2 * ↑r + x) * ↑2 ^ d)
+                              (Eq.symm Nat.cast_one))
+                            (Eq.trans
+                              (congr (congrArg LE.le (_proof_1✝ d (Hartarsky.M r d)))
+                                (Eq.trans
+                                  (congr
+                                    (congrArg HMul.hMul
+                                      (Eq.trans (congrArg (fun x => x + ↑1) (_proof_1✝ 2 r)) (_proof_3✝ (2 * r) 1)))
+                                    (_proof_5✝ 2 d))
+                                  (_proof_1✝ (2 * r + 1) (2 ^ d))))
+                              _proof_4✝)))
+                        (Hartarsky.upper r d
+                          (Decidable.byContradiction fun a => Hartarsky.conjecture14._proof_3 r hr d a)))))⟩⟩⟩⟩)
+theorem HartarskyAudit.target : ∀ (r : ℕ),
+  3 ≤ r →
+    ∃ c C,
+      0 < c ∧
+        0 < C ∧
+          ∃ d₀,
+            1 ≤ d₀ ∧
+              ∀ (d : ℕ), d₀ ≤ d → c * (2 ^ d / ↑d) ≤ ↑(Hartarsky.M r d) ∧ ↑(Hartarsky.M r d) ≤ C * (2 ^ d / ↑d) :=
+fun r hr => Hartarsky.conjecture14 r hr
+@[reducible] def Hartarsky.Q : ℕ → Type :=
+fun d => Fin d → Bool
+def Hartarsky.hamming : {ι : Type} → [inst : Fintype ι] → (ι → Bool) → (ι → Bool) → ℕ :=
+fun {ι} [Fintype ι] x y => {i | x i ≠ y i}.card
+def Hartarsky.neighbours : {d : ℕ} → Hartarsky.Q d → Finset (Hartarsky.Q d) :=
+fun {d} x => {y | Hartarsky.hamming x y = 1}
+def Hartarsky.update : {d : ℕ} → ℕ → Finset (Hartarsky.Q d) → Finset (Hartarsky.Q d) :=
+fun {d} r A => {x | x ∈ A ∨ r ≤ (Hartarsky.neighbours x ∩ A).card}
+def Hartarsky.state : {d : ℕ} → ℕ → Finset (Hartarsky.Q d) → ℕ → Finset (Hartarsky.Q d) :=
+fun {d} r A x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below x → Finset (Hartarsky.Q d)) x with
+      | 0 => fun x => A
+      | t.succ => fun x => Hartarsky.update r x.1)
+      f
+def Hartarsky.Percolates : {d : ℕ} → ℕ → Finset (Hartarsky.Q d) → Prop :=
+fun {d} r A => ∃ t, Hartarsky.state r A t = Finset.univ
+def Hartarsky.time : {d : ℕ} → ℕ → Finset (Hartarsky.Q d) → ℕ :=
+fun {d} r A => if h : Hartarsky.Percolates r A then Nat.find h else 0
+def Hartarsky.seeds : ℕ → (d : ℕ) → Finset (Finset (Hartarsky.Q d)) :=
+fun r d => Finset.filter (Hartarsky.Percolates r) Finset.univ
+def Hartarsky.M : ℕ → ℕ → ℕ :=
+fun r d => (Hartarsky.seeds r d).sup (Hartarsky.time r)
+structure Hartarsky.IsThreeSnake (n L : ℕ) (P : Fin (L + 1) → Hartarsky.Q n) : Prop
+number of parameters: 3
+fields:
+  Hartarsky.IsThreeSnake.step : ∀ (i j : Fin (L + 1)), ↑i + 1 = ↑j → Hartarsky.hamming (P i) (P j) = 1
+  Hartarsky.IsThreeSnake.spread : ∀ (i j : Fin (L + 1)), min 3 ((↑i).dist ↑j) ≤ Hartarsky.hamming (P i) (P j)
+constructor:
+  Hartarsky.IsThreeSnake.mk {n L : ℕ} {P : Fin (L + 1) → Hartarsky.Q n}
+    (step : ∀ (i j : Fin (L + 1)), ↑i + 1 = ↑j → Hartarsky.hamming (P i) (P j) = 1)
+    (spread : ∀ (i j : Fin (L + 1)), min 3 ((↑i).dist ↑j) ≤ Hartarsky.hamming (P i) (P j)) :
+    Hartarsky.IsThreeSnake n L P
+def Hartarsky.Tri : {V : Type} → (V → V → Prop) → (V → Prop) → V → Prop :=
+fun {V} E S v => ∃ a b c, a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ E v a ∧ E v b ∧ E v c ∧ S a ∧ S b ∧ S c
+def Hartarsky.reach : {V : Type} → (V → V → Prop) → (V → Prop) → ℕ → V → Prop :=
+fun {V} E seed x =>
+  Nat.brecOn (motive := fun x => V → Prop) x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below (motive := fun x => V → Prop) x → V → Prop) x with
+      | 0 => fun x => seed
+      | t.succ => fun x v => x.1 v ∨ Hartarsky.Tri E x.1 v)
+      f
+def Hartarsky.Paper.toggle : {d : ℕ} → Hartarsky.Paper.V d → Fin d → Hartarsky.Paper.V d :=
+fun {d} x j i => if i = j then !x i else x i
+def Hartarsky.Paper.active : {d : ℕ} → ℕ → Set (Hartarsky.Paper.V d) → ℕ → Hartarsky.Paper.V d → Prop :=
+fun {d} r S x =>
+  Nat.brecOn (motive := fun x => Hartarsky.Paper.V d → Prop) x fun x f =>
+    (match (motive :=
+        (x : ℕ) → Nat.below (motive := fun x => Hartarsky.Paper.V d → Prop) x → Hartarsky.Paper.V d → Prop) x with
+      | 0 => fun x x => x ∈ S
+      | t.succ => fun x x_1 =>
+        x.1 x_1 ∨ ∃ f, Function.Injective f ∧ ∀ (i : Fin r), x.1 (Hartarsky.Paper.toggle x_1 (f i)))
+      f
+def Hartarsky.Paper.first : {d : ℕ} → ℕ → Set (Hartarsky.Paper.V d) → ℕ → Prop :=
+fun {d} r S t =>
+  (∀ (x : Hartarsky.Paper.V d), Hartarsky.Paper.active r S t x) ∧ ∀ s < t, ∃ x, ¬Hartarsky.Paper.active r S s x
+def Hartarsky.Paper.greatest : ℕ → ℕ → ℕ → Prop :=
+fun r d t =>
+  (∃ S, Hartarsky.Paper.first r S t) ∧ ∀ (S : Set (Hartarsky.Paper.V d)) (s : ℕ), Hartarsky.Paper.first r S s → s ≤ t
+Hartarsky.Paper.greatest_iff : ∀ (r d t : ℕ), Hartarsky.Paper.greatest r d t ↔ Hartarsky.M r d = t
+Hartarsky.Paper.nontrivial_iff : ∀ (r d : ℕ), 0 < Hartarsky.M r d ↔ r ≤ d
+Hartarsky.Paper.via_flips : ∀ (r : ℕ),
+  3 ≤ r →
+    ∃ c C,
+      0 < c ∧
+        0 < C ∧
+          ∃ N,
+            1 ≤ N ∧
+              ∀ (d : ℕ), N ≤ d → ∃ t, Hartarsky.Paper.greatest r d t ∧ c * (2 ^ d / ↑d) ≤ ↑t ∧ ↑t ≤ C * (2 ^ d / ↑d)
+Hartarsky.card_cube : ∀ (d : ℕ), Fintype.card (Hartarsky.Q d) = 2 ^ d
+@Hartarsky.degree : ∀ {d : ℕ} (x : Hartarsky.Q d), (Hartarsky.neighbours x).card = d
+Hartarsky.time_full : ∀ (r d : ℕ), Hartarsky.time r Finset.univ = 0
+@Hartarsky.time_erase : ∀ {d r : ℕ} (x : Hartarsky.Q d),
+  r ≤ d → Hartarsky.Percolates r (Finset.univ.erase x) ∧ Hartarsky.time r (Finset.univ.erase x) = 1
+@Hartarsky.time_le_M : ∀ {d r : ℕ} {A : Finset (Hartarsky.Q d)},
+  Hartarsky.Percolates r A → Hartarsky.time r A ≤ Hartarsky.M r d
+Hartarsky.M_attained : ∀ (r d : ℕ), ∃ A, Hartarsky.Percolates r A ∧ Hartarsky.M r d = Hartarsky.time r A
+@Hartarsky.excluded_fallback : ∀ {d r : ℕ} {A : Finset (Hartarsky.Q d)},
+  ¬Hartarsky.Percolates r A → A ∉ Hartarsky.seeds r d ∧ Hartarsky.time r A = 0
+@Hartarsky.snake_iff : ∀ {d L : ℕ} {P : Fin (L + 1) → Hartarsky.Q d},
+  Hartarsky.IsThreeSnake d L P ↔
+    Function.Injective P ∧
+      (∀ (i j : Fin (L + 1)), ↑i + 1 = ↑j → Hartarsky.hamming (P i) (P j) = 1) ∧
+        ∀ (i j : Fin (L + 1)), ↑i + 3 ≤ ↑j → 3 ≤ Hartarsky.hamming (P i) (P j)
+Hartarsky.long_snake_for : ∀ (n : ℕ), 37 ≤ n → ∃ L, 4 ≤ L ∧ 2 ^ n ≤ 2 ^ 29 * n * L ∧ ∃ P, Hartarsky.IsThreeSnake n L P
+@Hartarsky.slow_process_bound : ∀ {n L : ℕ},
+  Even n → 2 ≤ L → ∀ (P : Fin (L + 1) → Hartarsky.Q n), Hartarsky.IsThreeSnake n L P → L ≤ Hartarsky.M 3 (n + 11)
+@Hartarsky.Layer.same_time : ∀ {d : ℕ} {A : Finset (Hartarsky.Q d)} {r : ℕ} (fill : Bool),
+  Hartarsky.Percolates r A →
+    Hartarsky.Percolates (r + fill.toNat) (Hartarsky.Layer.extend fill A) ∧
+      Hartarsky.time (r + fill.toNat) (Hartarsky.Layer.extend fill A) = Hartarsky.time r A
+Hartarsky.upper : ∀ (r d : ℕ), 1 ≤ r → d * Hartarsky.M r d ≤ (2 * r + 1) * 2 ^ d
+Hartarsky.lower : ∀ (r d : ℕ), 3 ≤ r → r + 46 ≤ d → 2 ^ d ≤ 2 ^ (r + 38) * d * Hartarsky.M r d
+def ActivationTimes.Valid : {d : ℕ} → ℕ → (ActivationTimes.Vertex d → ℕ) → Prop :=
+fun {d} r f =>
+  ∀ (x : ActivationTimes.Vertex d),
+    0 < f x → r ≤ (ActivationTimes.previous f x 0).card ∧ (1 < f x → (ActivationTimes.previous f x 1).card < r)
+def ActivationTimes.Peak : ℕ → ℕ → ℕ → Prop :=
+fun r d T =>
+  (∀ (f : ActivationTimes.Vertex d → ℕ), ActivationTimes.Valid r f → ∀ (x : ActivationTimes.Vertex d), f x ≤ T) ∧
+    ∃ f, ActivationTimes.Valid r f ∧ ∃ x, f x = T
+ActivationTimes.unique_maximum : ∀ (r d T : ℕ), ActivationTimes.Peak r d T ↔ T = Hartarsky.M r d
+ActivationTimes.explicit_peak : ∀ (r d : ℕ),
+  3 ≤ r →
+    r + 46 ≤ d →
+      ∃ T, ActivationTimes.Peak r d T ∧ 1 / 2 ^ (r + 38) * (2 ^ d / ↑d) ≤ ↑T ∧ ↑T ≤ (2 * ↑r + 1) * (2 ^ d / ↑d)
+Consumer.two_rounds : Hartarsky.state 3 Consumer.testSeed 1 ≠ Finset.univ ∧
+  Hartarsky.state 3 Consumer.testSeed 2 = Finset.univ
+'Consumer.conjecture14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consumer.threshold_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consumer.threshold_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consumer.two_rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consumer.takes_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActivationTimes.exact_signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActivationTimes.unique_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActivationTimes.explicit_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cue.incident_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cue.saved_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cue.ten_phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cue.lift_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cue.bridge_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.card_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.time_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.time_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.time_le_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.M_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.excluded_fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.snake_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.IsThreeSnake.distance_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.basis_for' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.traversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.Schedule.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.Schedule.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.expand_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.long_snake' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.long_snake_for' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.Slow.exact_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.Slow.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.slow_process' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.slow_process_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.slow_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.Layer.same_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.raise_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.conjecture14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartarskyAudit.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.Paper.active_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.Paper.first_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.Paper.greatest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.Paper.nontrivial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.Paper.via_flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hartarsky.conjecture14 : ∀ (r : Nat),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat 3 (instOfNatNat 3)) r →
+    @Exists.{1} Real fun (c : Real) =>
+      @Exists.{1} Real fun (C : Real) =>
+        And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real 0 (@Zero.toOfNat0.{0} Real Real.instZero)) c)
+          (And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real 0 (@Zero.toOfNat0.{0} Real Real.instZero)) C)
+            (@Exists.{1} Nat fun (d₀ : Nat) =>
+              And (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) d₀)
+                (∀ (d : Nat),
+                  @LE.le.{0} Nat instLENat d₀ d →
+                    And
+                      (@LE.le.{0} Real Real.instLE
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) c
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                            (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat (@Monoid.toNatPow.{0} Real Real.instMonoid))
+                              (@OfNat.ofNat.{0} Real 2
+                                (@instOfNatAtLeastTwo.{0} Real 2 Real.instNatCast
+                                  (@instNatAtLeastTwo (@OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)))))
+                              d)
+                            (@Nat.cast.{0} Real Real.instNatCast d)))
+                        (@Nat.cast.{0} Real Real.instNatCast (Hartarsky.M r d)))
+                      (@LE.le.{0} Real Real.instLE (@Nat.cast.{0} Real Real.instNatCast (Hartarsky.M r d))
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                            (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                            (@HPow.hPow.{0, 0, 0} Real Nat Real
+                              (@instHPow.{0, 0} Real Nat (@Monoid.toNatPow.{0} Real Real.instMonoid))
+                              (@OfNat.ofNat.{0} Real 2
+                                (@instOfNatAtLeastTwo.{0} Real 2 Real.instNatCast
+                                  (@instNatAtLeastTwo (@OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)))))
+                              d)
+                            (@Nat.cast.{0} Real Real.instNatCast d)))))))

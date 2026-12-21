@@ -1,0 +1,16 @@
+name = "hartarsky"
+version = "0.1.0"
+defaultTargets = ["Hartarsky"]
+leanOptions = { warningAsError = true }
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "Cue"
+
+[[lean_lib]]
+name = "Hartarsky"
+roots = ["Hartarsky", "Hartarsky.Audit"]

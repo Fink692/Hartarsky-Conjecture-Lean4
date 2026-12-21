@@ -1,0 +1,683 @@
+{
+  "axioms": {
+    "ActivationTimes.exact_signature": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ActivationTimes.explicit_peak": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ActivationTimes.unique_maximum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Consumer.conjecture14": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Consumer.takes_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Consumer.threshold_degree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Consumer.threshold_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Consumer.two_rounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Cue.bridge_separation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Cue.incident_face": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Cue.lift_schedule": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Cue.saved_distance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Cue.ten_phases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.IsThreeSnake.distance_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.Layer.same_time": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.M_attained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.Paper.active_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.Paper.first_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.Paper.greatest_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.Paper.nontrivial_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.Paper.via_flips": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.Schedule.assemble": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.Schedule.labels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.Slow.eventual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.Slow.exact_stage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.basis_for": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.card_cube": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.conjecture14": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.degree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.excluded_fallback": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.expand_six": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.long_snake": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.long_snake_for": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.raise_threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.slow_process": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.slow_process_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.slow_transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.snake_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.time_erase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.time_full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.time_le_M": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.traversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HartarskyAudit.target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "local_imports": {
+    "Cue": [],
+    "Hartarsky": [
+      "Hartarsky.Main",
+      "Hartarsky.Semantics",
+      "Hartarsky.SnakeMetric"
+    ],
+    "Hartarsky.Audit": [
+      "Hartarsky.Clocks",
+      "Hartarsky.Examples",
+      "Hartarsky.Main",
+      "Hartarsky.Semantics",
+      "Hartarsky.SnakeMetric"
+    ],
+    "Hartarsky.Basis": [
+      "Hartarsky.BasisRows"
+    ],
+    "Hartarsky.BasisLabels": [
+      "Hartarsky.Blocks"
+    ],
+    "Hartarsky.BasisRows": [
+      "Hartarsky.BasisLabels"
+    ],
+    "Hartarsky.Blocks": [
+      "Hartarsky.Spec"
+    ],
+    "Hartarsky.Clocks": [
+      "Hartarsky.Main"
+    ],
+    "Hartarsky.Dimension": [
+      "Hartarsky.Dynamics"
+    ],
+    "Hartarsky.Dynamics": [
+      "Hartarsky.Metric"
+    ],
+    "Hartarsky.Examples": [
+      "Hartarsky"
+    ],
+    "Hartarsky.Expansion": [
+      "Hartarsky.ExpansionRun"
+    ],
+    "Hartarsky.ExpansionPath": [
+      "Hartarsky.Snake"
+    ],
+    "Hartarsky.ExpansionRun": [
+      "Hartarsky.ExpansionPath",
+      "Hartarsky.Metric"
+    ],
+    "Hartarsky.LongSnake": [
+      "Hartarsky.Basis",
+      "Hartarsky.Expansion",
+      "Hartarsky.Schedule",
+      "Hartarsky.Traversal"
+    ],
+    "Hartarsky.Lower": [
+      "Hartarsky.Dimension",
+      "Hartarsky.LongSnake",
+      "Hartarsky.SlowProcess"
+    ],
+    "Hartarsky.Main": [
+      "Hartarsky.Lower",
+      "Hartarsky.Upper"
+    ],
+    "Hartarsky.Metric": [
+      "Hartarsky.Spec"
+    ],
+    "Hartarsky.Schedule": [
+      "Hartarsky.Snake",
+      "Hartarsky.Storage"
+    ],
+    "Hartarsky.Semantics": [
+      "Hartarsky.Dynamics"
+    ],
+    "Hartarsky.SlowBase": [
+      "Hartarsky.Snake"
+    ],
+    "Hartarsky.SlowDelay": [
+      "Hartarsky.Dynamics",
+      "Hartarsky.SlowGraph",
+      "Hartarsky.SlowTrail"
+    ],
+    "Hartarsky.SlowFill": [
+      "Hartarsky.SlowDelay"
+    ],
+    "Hartarsky.SlowGraph": [
+      "Hartarsky.Metric",
+      "Hartarsky.SlowBase"
+    ],
+    "Hartarsky.SlowProcess": [
+      "Hartarsky.SlowFill"
+    ],
+    "Hartarsky.SlowTrail": [
+      "Hartarsky.Metric",
+      "Hartarsky.SlowBase"
+    ],
+    "Hartarsky.Snake": [
+      "Hartarsky.Spec"
+    ],
+    "Hartarsky.SnakeMetric": [
+      "Hartarsky.Metric",
+      "Hartarsky.Snake"
+    ],
+    "Hartarsky.Spec": [],
+    "Hartarsky.Storage": [
+      "Cue",
+      "Hartarsky.Blocks",
+      "Hartarsky.Metric"
+    ],
+    "Hartarsky.Traversal": [
+      "Hartarsky.Blocks"
+    ],
+    "Hartarsky.Upper": [
+      "Hartarsky.Dynamics"
+    ],
+    "scripts.Replay": []
+  },
+  "packages": {
+    "Cli": "02dbd02bc00ec4916e99b04b2245b30200e200d0",
+    "LeanSearchClient": "25078369972d295301f5a1e53c3e5850cf6d9d4c",
+    "Qq": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02",
+    "aesop": "5d50b08dedd7d69b3d9b3176e0d58a23af228884",
+    "batteries": "f5d04a9c4973d401c8c92500711518f7c656f034",
+    "importGraph": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b",
+    "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+    "plausible": "77e08eddc486491d7b9e470926b3dbe50319451a",
+    "proofwidgets": "c4919189477c3221e6a204008998b0d724f49904"
+  },
+  "replay": {
+    "Cue": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 35,
+      "declarations": 103
+    },
+    "Hartarsky": {
+      "axioms": [],
+      "codegen": 0,
+      "declarations": 0
+    },
+    "Hartarsky.Audit": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 0,
+      "declarations": 2
+    },
+    "Hartarsky.Basis": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 61,
+      "declarations": 23
+    },
+    "Hartarsky.BasisLabels": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 6,
+      "declarations": 41
+    },
+    "Hartarsky.BasisRows": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 34,
+      "declarations": 56
+    },
+    "Hartarsky.Blocks": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 2,
+      "declarations": 29
+    },
+    "Hartarsky.Clocks": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 0,
+      "declarations": 25
+    },
+    "Hartarsky.Dimension": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 33,
+      "declarations": 26
+    },
+    "Hartarsky.Dynamics": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 8,
+      "declarations": 41
+    },
+    "Hartarsky.Examples": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 50,
+      "declarations": 9
+    },
+    "Hartarsky.Expansion": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 6,
+      "declarations": 37
+    },
+    "Hartarsky.ExpansionPath": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 0,
+      "declarations": 3
+    },
+    "Hartarsky.ExpansionRun": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 20,
+      "declarations": 52
+    },
+    "Hartarsky.LongSnake": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 0,
+      "declarations": 12
+    },
+    "Hartarsky.Lower": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 0,
+      "declarations": 9
+    },
+    "Hartarsky.Main": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 0,
+      "declarations": 4
+    },
+    "Hartarsky.Metric": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 3,
+      "declarations": 27
+    },
+    "Hartarsky.Schedule": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 6,
+      "declarations": 33
+    },
+    "Hartarsky.Semantics": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 8,
+      "declarations": 24
+    },
+    "Hartarsky.SlowBase": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 39,
+      "declarations": 68
+    },
+    "Hartarsky.SlowDelay": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 1,
+      "declarations": 36
+    },
+    "Hartarsky.SlowFill": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 0,
+      "declarations": 22
+    },
+    "Hartarsky.SlowGraph": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 28,
+      "declarations": 100
+    },
+    "Hartarsky.SlowProcess": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 0,
+      "declarations": 5
+    },
+    "Hartarsky.SlowTrail": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 27,
+      "declarations": 58
+    },
+    "Hartarsky.Snake": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 0,
+      "declarations": 15
+    },
+    "Hartarsky.SnakeMetric": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 0,
+      "declarations": 12
+    },
+    "Hartarsky.Spec": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 82,
+      "declarations": 11
+    },
+    "Hartarsky.Storage": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 82,
+      "declarations": 23
+    },
+    "Hartarsky.Traversal": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 8,
+      "declarations": 52
+    },
+    "Hartarsky.Upper": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 0,
+      "declarations": 21
+    }
+  },
+  "seconds": 141.94,
+  "sha256": {
+    "Cue.lean": "7fc03ee4a8e6a86830043f5b87efc28a77c95721cdf0e5da54911712b342962e",
+    "Hartarsky.lean": "79ee5654dde75edf9ce0272d6ccbc807cb10d79cf0091327053fe666b0c7b189",
+    "Hartarsky/Audit.lean": "b6cce6aa0a0b26dcbdca3350f5e1623e3a1cd8d921085325924d647db0f343bb",
+    "Hartarsky/Basis.lean": "f859f1c606e63488e90d1afb6a17113d93dbd9a8b26fd76753798550555e74f5",
+    "Hartarsky/BasisLabels.lean": "73f53e66bfb593e9ff394c74df5b8da1697de8661859e54678b8bc4271200e81",
+    "Hartarsky/BasisRows.lean": "ee40507dd19ed0730607a871bc4387084f28e0af48627ef805164fdf0aadaaa7",
+    "Hartarsky/Blocks.lean": "1f2a50371f3d1097839ff4979defb3e87dd7a7a38e365b3f720edfdd0111038a",
+    "Hartarsky/Clocks.lean": "066c3d62fb52870646591d4ee69be8dbb7331defa017e4ce6949382d1ab5a7de",
+    "Hartarsky/Dimension.lean": "42d2144347418d8864796a4710da10a8e68019594a037b162edcb4dd3dcfb7c1",
+    "Hartarsky/Dynamics.lean": "9a68323a156ef080705e543214b7cf2a685f1700b5695aeb2c0cccccef236136",
+    "Hartarsky/Examples.lean": "ee86712cdb984955308444a535f869215e49314ed80f1c35c182547c7f830cb6",
+    "Hartarsky/Expansion.lean": "ed826280c9ed1117635c843b648e75b84629f01aed3402cf99122c807f9bcc1e",
+    "Hartarsky/ExpansionPath.lean": "caf7106dddd2882424cd2447e28afaf9b4e353b7ef8329f874ba073522c505c0",
+    "Hartarsky/ExpansionRun.lean": "5d76970ac5cc020c0dd84d9fd5c221aaba56862d86c382558185ef804082016b",
+    "Hartarsky/LongSnake.lean": "f68f22eab1ad66bcdc436677b5a7c7eaaf653460f1bb6ea8647bc26e10b64938",
+    "Hartarsky/Lower.lean": "56a512d985ccde92ec5a79d0859de22d5046f2c4b35d8f0d194df86f5a8d05a0",
+    "Hartarsky/Main.lean": "d9a1366c576f211f5087bc966ca3e83a017f3d4fa54080e99add0fef3c7cdad9",
+    "Hartarsky/Metric.lean": "470b57c915498527a489d306534ee07c56ac58064f5f0cd01e246881baa16549",
+    "Hartarsky/Schedule.lean": "9fefb4ee1fa7fc96f0bcaf12812f8bb326f4b8a53243e3f32102c1d21817efa7",
+    "Hartarsky/Semantics.lean": "d359ae038cdb45fab60e9c06b22713f384e1192124bfc9023729260848f3910a",
+    "Hartarsky/SlowBase.lean": "d76cadb1d1c7525233d8442958e2d7608b6f429fde4bdb5e34c793621ca2593b",
+    "Hartarsky/SlowDelay.lean": "201bf45ea72013355b11dd2d00f1ea43261e6fa3e3f4ac830099d00cab921caa",
+    "Hartarsky/SlowFill.lean": "253f4c10e6565ea443686c24d820a97df202901532f3750e4ee7fbc53713bbfa",
+    "Hartarsky/SlowGraph.lean": "1af4bd16fecb696911193d995788ef83f5e431ae457c098ab709e978eae72c66",
+    "Hartarsky/SlowProcess.lean": "ec29b358fe8ca90093165d987b5ed0564c46228fd0fa67b756837dfa67bee463",
+    "Hartarsky/SlowTrail.lean": "803555a2ef6b410addbd3cd06d6c4bb9ab9d2c41b259ad967c9c47bc0078fb88",
+    "Hartarsky/Snake.lean": "db53184bc6e4236cd68f335a313668b012ca5e779c5307a3270d655cec9522bd",
+    "Hartarsky/SnakeMetric.lean": "651092eead942f2cae073be7e768de83b7be18afce6e4107a792a1efb34eba5c",
+    "Hartarsky/Spec.lean": "551809ba3ad6b98f6a13a09b6d213cf46e59aa6127fd7d7aa823b3d75df1fe3c",
+    "Hartarsky/Storage.lean": "4f9fe1d88025fc975db03732eabd726fe9a07f51bcc2deab3db788a8bf10ee35",
+    "Hartarsky/Traversal.lean": "7587d545ea275f6665c8a7024d004d3e5c0945335423b7ed802d3237e8b44abd",
+    "Hartarsky/Upper.lean": "8aab249528806b07008ea370f9fbe1a36ec661eeb1aeb0942e086f0f7bc982dd",
+    "lake-manifest.json": "5deee14423fad6da48909ef4a8b015edd2346ad11f98809ab539426eeb1fd571",
+    "lakefile.toml": "65b7eb55b7b0f3fe3f593c57a5c1cbdcd95cf9eacf02f418d3fcfd712a8fe1e1",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "scripts/Replay.lean": "f4a4fff4349778defe8da7ded7cc4637bf3c60ddcd90646b0b728422890c5d09",
+    "standalone/Hartarsky14.lean": "34479e31b6b96c0ca7cb187a8095a8adf9e75592c26672044fc7e42c63a08e26"
+  }
+}
