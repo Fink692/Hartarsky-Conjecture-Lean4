@@ -184,6 +184,18 @@ Hartarsky.long_snake_for : ∀ (n : ℕ), 37 ≤ n → ∃ L, 4 ≤ L ∧ 2 ^ n 
     Hartarsky.Percolates (r + fill.toNat) (Hartarsky.Layer.extend fill A) ∧
       Hartarsky.time (r + fill.toNat) (Hartarsky.Layer.extend fill A) = Hartarsky.time r A
 Hartarsky.upper : ∀ (r d : ℕ), 1 ≤ r → d * Hartarsky.M r d ≤ (2 * r + 1) * 2 ^ d
+@Hartarsky.common_neighbours_bound : ∀ {d : ℕ} {x y : Hartarsky.Q d},
+  x ≠ y → (Hartarsky.neighbours x ∩ Hartarsky.neighbours y).card ≤ 2
+@Hartarsky.Arrival.trace : ∀ {d r : ℕ} {A : Finset (Hartarsky.Q d)} (p : Hartarsky.Percolates r A),
+  1 ≤ r →
+    ∃ v,
+      (∀ (i : Fin (Hartarsky.time r A)), Hartarsky.Arrival.birth p (v i) = ↑i + 1) ∧
+        ∀ (i j : Fin (Hartarsky.time r A)), ↑i + 1 = ↑j → Hartarsky.hamming (v i) (v j) = 1
+@Hartarsky.Arrival.trace_count : ∀ {d r : ℕ} {A : Finset (Hartarsky.Q d)},
+  Hartarsky.Percolates r A → 1 ≤ r → d * Hartarsky.time r A ≤ (r + 1) * Hartarsky.time r A + r * 2 ^ d
+Hartarsky.upper_trace : ∀ (r d : ℕ), 1 ≤ r → (d - (r + 1)) * Hartarsky.M r d ≤ r * 2 ^ d
+Hartarsky.upper_asymptotic : ∀ (r d k : ℕ),
+  1 ≤ r → (k * r + 1) * (r + 1) ≤ d → k * (d * Hartarsky.M r d) ≤ (k * r + 1) * 2 ^ d
 Hartarsky.lower : ∀ (r d : ℕ), 3 ≤ r → r + 46 ≤ d → 2 ^ d ≤ 2 ^ (r + 38) * d * Hartarsky.M r d
 def ActivationTimes.Valid : {d : ℕ} → ℕ → (ActivationTimes.Vertex d → ℕ) → Prop :=
 fun {d} r f =>
@@ -237,6 +249,11 @@ Consumer.two_rounds : Hartarsky.state 3 Consumer.testSeed 1 ≠ Finset.univ ∧
 'Hartarsky.Layer.same_time' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hartarsky.raise_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hartarsky.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.common_neighbours_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.Arrival.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.Arrival.trace_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.upper_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hartarsky.upper_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hartarsky.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hartarsky.conjecture14' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HartarskyAudit.target' depends on axioms: [propext, Classical.choice, Quot.sound]

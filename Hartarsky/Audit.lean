@@ -73,6 +73,11 @@ end Hartarsky.Paper
 #check @Hartarsky.slow_process_bound
 #check @Hartarsky.Layer.same_time
 #check @Hartarsky.upper
+#check @Hartarsky.common_neighbours_bound
+#check @Hartarsky.Arrival.trace
+#check @Hartarsky.Arrival.trace_count
+#check @Hartarsky.upper_trace
+#check @Hartarsky.upper_asymptotic
 #check @Hartarsky.lower
 
 #print ActivationTimes.Valid
@@ -118,6 +123,11 @@ end Hartarsky.Paper
 #print axioms Hartarsky.Layer.same_time
 #print axioms Hartarsky.raise_threshold
 #print axioms Hartarsky.upper
+#print axioms Hartarsky.common_neighbours_bound
+#print axioms Hartarsky.Arrival.trace
+#print axioms Hartarsky.Arrival.trace_count
+#print axioms Hartarsky.upper_trace
+#print axioms Hartarsky.upper_asymptotic
 #print axioms Hartarsky.lower
 #print axioms Hartarsky.conjecture14
 #print axioms HartarskyAudit.target

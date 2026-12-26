@@ -1,5 +1,5 @@
 import Hartarsky.Lower
-import Hartarsky.Upper
+import Hartarsky.TraceBound
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum

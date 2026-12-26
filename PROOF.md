@@ -65,6 +65,65 @@ and one of its neighbours.
 Thus $dT\le (r-1)T+(r+2)2^d$. The representatives are distinct, so
 $T\le2^d$. Maximizing gives $dM_r(d)\le(2r+1)2^d$ for $r\ge1$.
 
+### A sharper count along successive activations
+
+[TraceBound](Hartarsky/TraceBound.lean) uses extra structure of the cube to
+sharpen the estimate. Assume $r\ge1$. If $T=0$ there are no incidences.
+Otherwise start at a vertex born in round $T$ and work backwards. A vertex
+born in round $i\ge2$ has at least $r$ neighbours active by round $i-1$
+and fewer than $r$ by round $i-2$. At least one was born in round $i-1$.
+Choosing that vertex gives a path $v_1,\ldots,v_T$ with $t(v_i)=i$.
+Distinct activation times ensure that the path visits distinct vertices.
+
+**Two intersections.** Consecutive representatives cannot share a
+neighbour. Otherwise those distinct vertices would differ in two
+coordinates by `two_neighbours`, whereas they differ in one.
+Any two distinct centres $u,v$ have at most two common neighbours.
+Choose one coordinate $j$ on which they differ. A common neighbour must
+disagree with at least one of the centres there. It is therefore obtained
+by flipping coordinate $j$ in one of the two centres.
+
+**Count the incidences.** Use one row for each $v_i$ and one column for
+each vertex $x$. Enter an incidence exactly when $x$ is adjacent to $v_i$.
+
+1. In row $i$, discard neighbours with $t(x)+2\le i$. There are at most
+   $r-1$ by the argument above.
+2. For $i\ge3$, also discard each neighbour shared by $v_i$ and $v_{i-2}$.
+   This costs at most two more per row. Counting a deletion twice can
+   only increase this upper estimate.
+3. In column $x$, at most $r-1$ remaining representatives have
+   $i+2\le t(x)$. All others have $t(x)-1\le i\le t(x)+1$.
+   Two distinct indices in this three-round window would be one or two
+   steps apart. The first case is impossible by adjacency. In the second
+   case step 2 discarded the later incidence. At most one remains.
+
+Thus the rows lose at most $(r+1)T$ incidences, while the columns retain
+at most $r2^d$. Maximizing over initial sets gives
+
+$
+dT\le (r+1)T+r2^d,
+\qquad (d-r-1)M_r(d)\le r2^d.
+$
+
+Lean uses truncated natural subtraction in the second estimate. When
+$d\le r+1$ the left side is zero. For $d\gt r+1$ it gives an explicit
+finite upper bound. At $d=64,r=3$, for example, it yields
+$60M_3(64)\le 3\cdot 2^{64}$.
+
+**Asymptotic constant.** Fix an integer $k\ge1$. If
+$d\ge(kr+1)(r+1)$, then $d-r-1\ge kr(r+1)$. Substituting this inequality
+in the finite bound and cancelling $r$ gives $k(r+1)M_r(d)\le 2^d$.
+Multiplying the incidence estimate by $k$ now gives
+
+$
+k d M_r(d)\le(kr+1)2^d.
+$
+
+This is the integer statement of `upper_asymptotic`. Equivalently the
+normalized upper bound is $r+1/k$ beyond the stated cutoff. Since $k$
+is arbitrary, the limit superior is at most $r$. The argument leaves
+the sharp leading constant open.
+
 ## 3. Build long 3-snakes
 
 A 3-snake of length $L$ has $L+1$ distinct vertices, with consecutive

@@ -65,6 +65,16 @@
       "Quot.sound",
       "propext"
     ],
+    "Hartarsky.Arrival.trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.Arrival.trace_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Hartarsky.IsThreeSnake.distance_two": [
       "Classical.choice",
       "Quot.sound",
@@ -131,6 +141,11 @@
       "propext"
     ],
     "Hartarsky.card_cube": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.common_neighbours_bound": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -220,6 +235,16 @@
       "Quot.sound",
       "propext"
     ],
+    "Hartarsky.upper_asymptotic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Hartarsky.upper_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "HartarskyAudit.target": [
       "Classical.choice",
       "Quot.sound",
@@ -288,7 +313,7 @@
     ],
     "Hartarsky.Main": [
       "Hartarsky.Lower",
-      "Hartarsky.Upper"
+      "Hartarsky.TraceBound"
     ],
     "Hartarsky.Metric": [
       "Hartarsky.Spec"
@@ -334,6 +359,10 @@
       "Cue",
       "Hartarsky.Blocks",
       "Hartarsky.Metric"
+    ],
+    "Hartarsky.TraceBound": [
+      "Hartarsky.SnakeMetric",
+      "Hartarsky.Upper"
     ],
     "Hartarsky.Traversal": [
       "Hartarsky.Blocks"
@@ -621,6 +650,15 @@
       "codegen": 82,
       "declarations": 23
     },
+    "Hartarsky.TraceBound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codegen": 13,
+      "declarations": 38
+    },
     "Hartarsky.Traversal": {
       "axioms": [
         "Classical.choice",
@@ -640,11 +678,11 @@
       "declarations": 21
     }
   },
-  "seconds": 141.94,
+  "seconds": 276.17,
   "sha256": {
     "Cue.lean": "7fc03ee4a8e6a86830043f5b87efc28a77c95721cdf0e5da54911712b342962e",
     "Hartarsky.lean": "79ee5654dde75edf9ce0272d6ccbc807cb10d79cf0091327053fe666b0c7b189",
-    "Hartarsky/Audit.lean": "b6cce6aa0a0b26dcbdca3350f5e1623e3a1cd8d921085325924d647db0f343bb",
+    "Hartarsky/Audit.lean": "ab64a7a10d27d0780933591ae77af7a66d807bc9d00e835d217345d2f553af4e",
     "Hartarsky/Basis.lean": "f859f1c606e63488e90d1afb6a17113d93dbd9a8b26fd76753798550555e74f5",
     "Hartarsky/BasisLabels.lean": "73f53e66bfb593e9ff394c74df5b8da1697de8661859e54678b8bc4271200e81",
     "Hartarsky/BasisRows.lean": "ee40507dd19ed0730607a871bc4387084f28e0af48627ef805164fdf0aadaaa7",
@@ -658,7 +696,7 @@
     "Hartarsky/ExpansionRun.lean": "5d76970ac5cc020c0dd84d9fd5c221aaba56862d86c382558185ef804082016b",
     "Hartarsky/LongSnake.lean": "f68f22eab1ad66bcdc436677b5a7c7eaaf653460f1bb6ea8647bc26e10b64938",
     "Hartarsky/Lower.lean": "56a512d985ccde92ec5a79d0859de22d5046f2c4b35d8f0d194df86f5a8d05a0",
-    "Hartarsky/Main.lean": "d9a1366c576f211f5087bc966ca3e83a017f3d4fa54080e99add0fef3c7cdad9",
+    "Hartarsky/Main.lean": "10b0f65e4498fe6384f149d95f8e17620dc88d99c240f25c9aad6bab769d49a6",
     "Hartarsky/Metric.lean": "470b57c915498527a489d306534ee07c56ac58064f5f0cd01e246881baa16549",
     "Hartarsky/Schedule.lean": "9fefb4ee1fa7fc96f0bcaf12812f8bb326f4b8a53243e3f32102c1d21817efa7",
     "Hartarsky/Semantics.lean": "d359ae038cdb45fab60e9c06b22713f384e1192124bfc9023729260848f3910a",
@@ -672,12 +710,13 @@
     "Hartarsky/SnakeMetric.lean": "651092eead942f2cae073be7e768de83b7be18afce6e4107a792a1efb34eba5c",
     "Hartarsky/Spec.lean": "551809ba3ad6b98f6a13a09b6d213cf46e59aa6127fd7d7aa823b3d75df1fe3c",
     "Hartarsky/Storage.lean": "4f9fe1d88025fc975db03732eabd726fe9a07f51bcc2deab3db788a8bf10ee35",
+    "Hartarsky/TraceBound.lean": "ae5fb6d43e4410c3e50e7954b40f8aef0a6bc86ade38f1bca6df352b784eaf00",
     "Hartarsky/Traversal.lean": "7587d545ea275f6665c8a7024d004d3e5c0945335423b7ed802d3237e8b44abd",
     "Hartarsky/Upper.lean": "8aab249528806b07008ea370f9fbe1a36ec661eeb1aeb0942e086f0f7bc982dd",
     "lake-manifest.json": "5deee14423fad6da48909ef4a8b015edd2346ad11f98809ab539426eeb1fd571",
     "lakefile.toml": "65b7eb55b7b0f3fe3f593c57a5c1cbdcd95cf9eacf02f418d3fcfd712a8fe1e1",
     "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "scripts/Replay.lean": "f4a4fff4349778defe8da7ded7cc4637bf3c60ddcd90646b0b728422890c5d09",
-    "standalone/Hartarsky14.lean": "34479e31b6b96c0ca7cb187a8095a8adf9e75592c26672044fc7e42c63a08e26"
+    "standalone/Hartarsky14.lean": "f597dc79c4c757a4cb1c0955983a8ab7ec665ffb98a86f9701230d81a1e6a1a4"
   }
 }

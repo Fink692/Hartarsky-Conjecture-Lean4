@@ -26,8 +26,24 @@ $$
 (2r+1)\cdot\frac{2^d}{d}.
 $$
 
-Both parities of $d$ are covered, including the threshold $r=3$. The constants
-are explicit and have not been optimized.
+Both parities of $d$ are covered, including the threshold $r=3$.
+
+### A sharper upper bound
+
+For any threshold $r\ge1$ and $d\ge r+2$, the
+[activation path argument](Hartarsky/TraceBound.lean) gives
+
+$
+(d-r-1)M_r(d)\le r\,2^d.
+$
+
+For example, $64M_3(64)/2^{64}$ has upper bound $16/5$, compared with
+$7$ from the general incidence count. For any positive integer $k$,
+the same argument bounds $dM_r(d)/2^d$ by $r+1/k$ whenever
+$d\ge(kr+1)(r+1)$. The original estimate still applies in small
+dimensions. The optimal constant remains open in this argument.
+See the [counting proof](PROOF.md#a-sharper-count-along-successive-activations)
+and [kernel replay](verification/README.md) for details.
 
 ## Verify the proof
 
@@ -78,6 +94,7 @@ delayed infection eventually reaches **every** vertex.
 | [`slow_process_bound`](Hartarsky/SlowProcess.lean) | Every such path in even dimension gives $L\le M_3(n+11)$. The reduction already works for $L\ge2$. |
 | [`lower`](Hartarsky/Lower.lean) | Layer duplication and threshold increases give the lower bound in every sufficiently large dimension. |
 | [`upper`](Hartarsky/Upper.lean) | Counting neighbour incidences of one new vertex per round yields $d M_r(d)\le(2r+1)2^d$ for $r\ge1$. |
+| [`upper_trace` and `upper_asymptotic`](Hartarsky/TraceBound.lean) | Following adjacent activations and removing repeated incidences sharpens the leading coefficient to at most $r$. |
 | [`conjecture14`](Hartarsky/Main.lean) | The two integer estimates imply the real-valued statement with positive denominators. |
 
 Two further Lean proofs check the meaning of the maximum. One uses

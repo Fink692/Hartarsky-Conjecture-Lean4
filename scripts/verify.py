@@ -32,6 +32,11 @@ NEEDED = {
     "Consumer.two_rounds",
     "Cue.lift_schedule",
     "Hartarsky.upper",
+    "Hartarsky.common_neighbours_bound",
+    "Hartarsky.Arrival.trace",
+    "Hartarsky.Arrival.trace_count",
+    "Hartarsky.upper_trace",
+    "Hartarsky.upper_asymptotic",
 }
 # This is an additional source check. The kernel and dependency audits are decisive.
 BAD = re.compile(
@@ -59,7 +64,7 @@ def revision(package: Path, item: dict):
 
 
 def local_imports(body: str):
-    deps = re.findall(r"^import\s+(\S+)", body, re.M)
+    deps = re.findall(r"^import\s+(\S+)", body, re.MULTILINE)
     return sorted(d for d in deps if not d.startswith(("Lean.", "Mathlib.")))
 
 
@@ -71,12 +76,12 @@ def single_file(src, graph):
             continue
         rel = mod.replace(".", "/") + ".lean"
         body = (src / rel).read_text(encoding="utf8")
-        for dep in re.findall(r"^import (\S+)", body, re.M):
+        for dep in re.findall(r"^import (\S+)", body, re.MULTILINE):
             if dep.startswith("Mathlib."):
                 external.add(dep)
             else:
                 require(dep in graph[mod], f"Unexpected import in {mod}")
-        body = re.sub(r"^import \S+\s*$", "", body, flags=re.M).strip()
+        body = re.sub(r"^import \S+\s*$", "", body, flags=re.MULTILINE).strip()
         sections.append(f"-- Source: {rel}\nsection\n{body}\nend\n")
     imports = "\n".join(f"import {name}" for name in sorted(external))
     return (
@@ -142,7 +147,7 @@ def snapshot(src: Path):
 
 
 def check_reports(body: str, report: str):
-    names = re.findall(r"^#print axioms (\S+)\s*$", body, re.M)
+    names = re.findall(r"^#print axioms (\S+)\s*$", body, re.MULTILINE)
     actual = {}
     for name, axioms in re.findall(
         r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",
@@ -188,6 +193,7 @@ def run(package: Path, out: Path, jobs: int):
     def lean(log, args):
         result = subprocess.run(
             ["lean", "-j2", "-t0", "-DwarningAsError=true", *args],
+            check=False,  # Save the transcript before checking the exit status.
             env=env,
             cwd=src,
             stdout=subprocess.PIPE,
@@ -198,7 +204,7 @@ def run(package: Path, out: Path, jobs: int):
         require(
             result.returncode == 0
             and not re.search(
-                r"PANIC|uncaught exception|warning:|error:|sorry|failed to", s, re.I
+                r"PANIC|uncaught exception|warning:|error:|sorry|failed to", s, re.IGNORECASE
             ),
             f"See {log}\n{s[-2000:]}",
         )

@@ -1,6 +1,6 @@
 # Verification record
 
-[Theorem](../Hartarsky/Main.lean) · [Printed definitions and proof](audit.txt) · [45 dependency reports](axioms.txt) · [Source hashes and replay inventory](summary.json)
+[Theorem](../Hartarsky/Main.lean) · [Printed definitions and proof](audit.txt) · [50 dependency reports](axioms.txt) · [Source hashes and replay inventory](summary.json)
 
 ## Reproduce the check
 
@@ -54,18 +54,48 @@ directory. Use fewer jobs if memory is limited.
 Lean 4.19.0, commit `6caaee842e94`, with Mathlib
 `c44e0c8ee63ca166450922a373c7409c5d26b00b`. The modular build,
 the standalone compilation and the replay all passed. There were
-32 library and audit modules, including the import-only entry point,
-and a separate replay program. Replay covered 979 logical declarations.
-The 539 additional compiler-generated entries are for execution and
+33 library and audit modules, including the import-only entry point,
+and a separate replay program. Replay covered 1,017 logical declarations.
+The 552 additional compiler-generated entries are for execution and
 are counted separately. No local proof depends on those entries.
 
-All 45 named reports list exactly `propext`, `Classical.choice` and
+All 50 named reports list exactly `propext`, `Classical.choice` and
 `Quot.sound`. The same allowed set suffices for the union of the logical
 dependencies in every module. The [full Lean output](audit.txt) includes
 the actual real arithmetic, casts and quantifier order.
+
+The five supplemental reports cover the bound on common neighbours,
+the path through consecutive activations, the incidence count, and
+the two estimates in [TraceBound](../Hartarsky/TraceBound.lean). The
+original 45 reports and the specification retain their dependencies.
 
 These checks use the same Lean kernel and reuse built third-party libraries.
 They establish the formal result for the recorded sources. Matching the
 mathematical intent also requires reading the [specification](../Hartarsky/Spec.lean)
 along with the [bit-flip](../Hartarsky/Semantics.lean) and
 [activation-time](../Hartarsky/Clocks.lean) characterizations.
+
+## Independent finite checks
+
+From the repository root, run the following with Python 3.10 or later.
+
+```sh
+python scripts/check_small_cubes.py
+python scripts/test_verify.py
+```
+
+The [enumerator](../scripts/check_small_cubes.py) generates neighbours
+by bit flips. It checks all initial subsets for $0\le d\le4$ and
+$1\le r\le d+1$, with synchronous updates. Of 328,762 combinations,
+155,489 fill the cube. Across these sets it checks all 869,833 paths
+of adjacent vertices born in rounds $1$ through $T$, including the
+empty path when $T=0$. Each row and column satisfies the incidence
+inequalities. Omitting the second deletion breaks the column bound
+on 4,656 paths. On the 3-cube at threshold one, starting from 000,
+the path $001,011,111$ would count $011$ in rows one and three.
+These finite checks exercise the reasoning independently of Lean.
+
+The [verifier tests](../scripts/test_verify.py) reject missing, duplicated
+and unauthorized dependency reports, a missing theorem printout, a
+standalone file with a one-byte change, and an unreachable module.
+They operate on in-memory transcript variants and temporary copies.
